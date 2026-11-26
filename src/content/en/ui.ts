@@ -5,6 +5,7 @@ const days = (n: number) => (n === 1 ? '1 day' : `${n} days`);
 export const ui: UiStrings = {
   siteName: 'Vote Informed Australia',
   skipToContent: 'Skip to main content',
+  languageLabel: 'Language',
   navLabel: 'Sections',
   nav: {
     system: 'The system',

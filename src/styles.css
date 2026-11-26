@@ -228,8 +228,8 @@ main:focus {
   flex: 1;
   overflow-x: auto;
   scrollbar-width: none;
-  margin: 0 calc(var(--gutter) * -1);
-  padding: 0 var(--gutter);
+  margin-left: calc(var(--gutter) * -1);
+  padding-left: var(--gutter);
 }
 
 .site-nav::-webkit-scrollbar {
@@ -268,6 +268,38 @@ main:focus {
 
 .site-nav a:hover {
   background: var(--accent-soft);
+}
+
+.lang-switch {
+  flex: none;
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.lang-switch__option {
+  min-height: 2rem;
+  padding: 0.25rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lang-switch__option:hover {
+  background: var(--accent-soft);
+}
+
+.lang-switch__option[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Hero */

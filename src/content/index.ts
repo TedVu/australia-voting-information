@@ -1,15 +1,18 @@
 import type { FormalityFinding } from '../ballot/formality';
 import { en } from './en';
-import { SOURCES, type SourceId } from './sources';
+import { SOURCES, type SourceEntry, type SourceId } from './sources';
 import type { Content, Source } from './types';
 
-/** Locales available to the site. A new locale is one more `Content` value here. */
+/** Locales available to the site, keyed by the id used in `?lang=`. A new locale is one more `Content` value here. */
 export const locales = { en } satisfies Record<string, Content>;
+
+export type LocaleId = keyof typeof locales;
 
 export const defaultContent: Content = en;
 
 export function resolveSource(content: Content, id: SourceId): Source {
-  return { label: content.sourceLabels[id], url: SOURCES[id].url };
+  const entry: SourceEntry = SOURCES[id];
+  return { label: content.sourceLabels[id], url: entry.translations?.[content.locale] ?? entry.url };
 }
 
 export function describeFinding(content: Content, finding: FormalityFinding): string {

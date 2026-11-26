@@ -10,6 +10,7 @@ import { voting } from './voting';
 
 export const en: Content = {
   locale: 'en-AU',
+  languageName: 'English',
   ui,
   formality,
   sourceLabels,

@@ -1,7 +1,31 @@
+import { locales, type LocaleId } from '../content';
 import { SECTION_ORDER } from '../sections';
 import { useContent } from '../useContent';
 
-export function SiteHeader() {
+const LOCALE_IDS = Object.keys(locales) as LocaleId[];
+
+/** Toggle buttons, one per locale, each named in its own language. */
+function LanguageSwitcher({ locale, onChange }: { locale: LocaleId; onChange: (id: LocaleId) => void }) {
+  const { ui } = useContent();
+  return (
+    <div className="lang-switch" role="group" aria-label={ui.languageLabel}>
+      {LOCALE_IDS.map((id) => (
+        <button
+          key={id}
+          type="button"
+          className="lang-switch__option"
+          lang={locales[id].locale}
+          aria-pressed={id === locale}
+          onClick={() => onChange(id)}
+        >
+          {locales[id].languageName}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function SiteHeader({ locale, onLocaleChange }: { locale: LocaleId; onLocaleChange: (id: LocaleId) => void }) {
   const { ui } = useContent();
   return (
     <>
@@ -26,6 +50,7 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
+          <LanguageSwitcher locale={locale} onChange={onLocaleChange} />
         </div>
       </header>
     </>

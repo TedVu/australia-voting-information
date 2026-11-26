@@ -1,6 +1,10 @@
+import type { LocaleTag } from './types';
+
 /**
  * Every URL the site cites lives here once. Locales supply only the labels,
- * keyed by SourceId, so a new locale cannot change or drop a link.
+ * keyed by SourceId, so a new locale cannot change or drop a link. Where the
+ * publisher offers the same page in another language, `translations` holds it,
+ * keyed by the locale's tag, and that locale links there instead.
  */
 export type SourceGroup = 'electoral' | 'parliament' | 'state' | 'party';
 
@@ -11,10 +15,18 @@ export const SOURCE_GROUP_ORDER = [
   'party',
 ] as const satisfies readonly SourceGroup[];
 
-type SourceEntry = { url: string; group: SourceGroup };
+export type SourceEntry = {
+  url: string;
+  group: SourceGroup;
+  translations?: Partial<Record<LocaleTag, string>>;
+};
 
 export const SOURCES = {
-  aecHome: { url: 'https://www.aec.gov.au/', group: 'electoral' },
+  aecHome: {
+    url: 'https://www.aec.gov.au/',
+    group: 'electoral',
+    translations: { vi: 'https://www.aec.gov.au/about_aec/translated_information/vietnamese.htm' },
+  },
   aecCheckEnrolment: { url: 'https://check.aec.gov.au/', group: 'electoral' },
   aecEnrol: { url: 'https://www.aec.gov.au/enrol/', group: 'electoral' },
   aecWaysToVote: { url: 'https://www.aec.gov.au/Voting/ways_to_vote/', group: 'electoral' },
@@ -22,7 +34,13 @@ export const SOURCES = {
   aecPollingPlaceFaq: { url: 'https://www.aec.gov.au/faqs/polling-place.htm', group: 'electoral' },
   aecHouseBallot: { url: 'https://www.aec.gov.au/Voting/How_to_vote/Voting_HOR.htm', group: 'electoral' },
   aecSenateBallot: { url: 'https://www.aec.gov.au/Voting/How_to_vote/Voting_Senate.htm', group: 'electoral' },
-  aecPractice: { url: 'https://www.aec.gov.au/Voting/How_to_vote/practice/', group: 'electoral' },
+  aecPractice: {
+    url: 'https://www.aec.gov.au/Voting/How_to_vote/practice/',
+    group: 'electoral',
+    translations: {
+      vi: 'https://www.aec.gov.au/About_AEC/Translated_information/practise-voting/practice-house-of-reps-vietnamese.htm',
+    },
+  },
   aecFormality: { url: 'https://www.aec.gov.au/Elections/candidates/formality.htm', group: 'electoral' },
   aecCompulsoryVoting: {
     url: 'https://www.aec.gov.au/About_AEC/Publications/Backgrounders/compulsory-voting.htm',
@@ -56,13 +74,37 @@ export const SOURCES = {
   },
   governorGeneral: { url: 'https://www.gg.gov.au/', group: 'parliament' },
 
-  vec: { url: 'https://www.vec.vic.gov.au/', group: 'state' },
-  nswec: { url: 'https://elections.nsw.gov.au/', group: 'state' },
-  ecsa: { url: 'https://www.ecsa.sa.gov.au/', group: 'state' },
+  vec: {
+    url: 'https://www.vec.vic.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://www.vec.vic.gov.au/information-in-your-language/vietnamese' },
+  },
+  nswec: {
+    url: 'https://elections.nsw.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://elections.nsw.gov.au/assistance-in-your-language/vietnamese' },
+  },
+  ecsa: {
+    url: 'https://www.ecsa.sa.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://www.ecsa.sa.gov.au/languages/vietnamese' },
+  },
   ntec: { url: 'https://ntec.nt.gov.au/', group: 'state' },
-  electionsAct: { url: 'https://www.elections.act.gov.au/', group: 'state' },
-  ecq: { url: 'https://www.ecq.qld.gov.au/', group: 'state' },
-  waec: { url: 'https://www.elections.wa.gov.au/', group: 'state' },
+  electionsAct: {
+    url: 'https://www.elections.act.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://www.elections.act.gov.au/for-voters/translated-and-accessible-information' },
+  },
+  ecq: {
+    url: 'https://www.ecq.qld.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://www.ecq.qld.gov.au/other-languages' },
+  },
+  waec: {
+    url: 'https://www.elections.wa.gov.au/',
+    group: 'state',
+    translations: { vi: 'https://www.elections.wa.gov.au/information-other-languages' },
+  },
   tec: { url: 'https://www.tec.tas.gov.au/', group: 'state' },
 
   greensSite: { url: 'https://greens.org.au/', group: 'party' },

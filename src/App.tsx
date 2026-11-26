@@ -7,13 +7,20 @@ import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 import { SourcesSection } from './components/SourcesSection';
 import { SystemSection } from './components/SystemSection';
-import { defaultContent } from './content';
+import { locales, type LocaleId } from './content';
 import { localToday } from './dates/timing';
+import { initialLocale, saveLocale } from './locale';
 import { ContentContext } from './useContent';
 
 export function App() {
-  const content = defaultContent;
+  const [locale, setLocale] = useState(initialLocale);
+  const content = locales[locale];
   const [today] = useState(localToday);
+
+  const changeLocale = (id: LocaleId) => {
+    setLocale(id);
+    saveLocale(id);
+  };
 
   useEffect(() => {
     document.documentElement.lang = content.locale;
@@ -22,7 +29,7 @@ export function App() {
 
   return (
     <ContentContext.Provider value={content}>
-      <SiteHeader />
+      <SiteHeader locale={locale} onLocaleChange={changeLocale} />
       <main id="main" tabIndex={-1}>
         <Hero today={today} />
         <SystemSection />

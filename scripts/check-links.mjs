@@ -1,11 +1,16 @@
-// Fetches every URL in the source registry and flags failures and soft 404s
+// Fetches every URL in the source registry, translated pages included, and flags failures and soft 404s
 // (pages that return 200 with a "not found" title). Run: npm run check-links
 import { SOURCES } from '../src/content/sources.ts';
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36';
 let problems = 0;
 
-for (const [id, { url }] of Object.entries(SOURCES)) {
+const links = Object.entries(SOURCES).flatMap(([id, { url, translations = {} }]) => [
+  [id, url],
+  ...Object.entries(translations).map(([locale, translated]) => [`${id}[${locale}]`, translated]),
+]);
+
+for (const [id, url] of links) {
   try {
     const res = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(20000) });
     const html = await res.text();

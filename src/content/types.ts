@@ -52,6 +52,8 @@ export type WayToVote = { title: string; detail: string; source: SourceId };
 export type UiStrings = {
   siteName: string;
   skipToContent: string;
+  /** Accessible name of the language switcher. */
+  languageLabel: string;
   navLabel: string;
   nav: Record<SectionId, string>;
   hero: {
@@ -134,6 +136,9 @@ export type UiStrings = {
   opensInNewTab: string;
 };
 
+/** BCP 47 tag of each locale, used for the html lang attribute, date formatting and translated links. */
+export type LocaleTag = 'en-AU' | 'vi';
+
 export type SectionId = 'system' | 'parties' | 'how-to-vote' | 'dates' | 'sources';
 
 /**
@@ -141,8 +146,9 @@ export type SectionId = 'system' | 'parties' | 'how-to-vote' | 'dates' | 'source
  * so the compiler reports any missing string. Ids, URLs, dates and colours are shared.
  */
 export type Content = {
-  /** BCP 47 tag, used for the html lang attribute and date formatting. */
-  locale: string;
+  locale: LocaleTag;
+  /** The language's own name, shown in the language switcher. */
+  languageName: string;
   ui: UiStrings;
   formality: FormalityMessages;
   sourceLabels: Record<SourceId, string>;
