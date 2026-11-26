@@ -57,7 +57,7 @@ export function DatesSection({ today }: { today: IsoDate }) {
       <div className="card process">
         <h3>{t.processTitle}</h3>
         <p>{t.processIntro}</p>
-        <ol className="steps">
+        <ol className="process-steps">
           {content.federalProcess.steps.map((step) => (
             <li key={step.title}>
               <h4>{step.title}</h4>

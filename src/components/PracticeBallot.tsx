@@ -190,7 +190,6 @@ export function PracticeBallot() {
   const [chamber, setChamber] = useState<Chamber>('house');
   return (
     <div className="practice">
-      <h3>{t.practiceTitle}</h3>
       <p>{t.practiceIntro}</p>
       <p className="note">{t.fictionalNote}</p>
       <Tabs

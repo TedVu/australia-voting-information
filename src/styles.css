@@ -546,24 +546,6 @@ main:focus {
   border-top: 4px solid var(--ink);
 }
 
-.vote-grid {
-  display: grid;
-  gap: 1rem;
-}
-
-@media (min-width: 48rem) {
-  .vote-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-  }
-}
-
-@media (min-width: 72rem) {
-  .vote-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 /* Parties */
 .party-swatch {
   display: inline-block;
@@ -609,6 +591,7 @@ main:focus {
 .values {
   margin: 0 0 1rem;
   padding-left: 1.2rem;
+  list-style: disc;
 }
 
 .values li {
@@ -831,11 +814,49 @@ main:focus {
   color: var(--graphite);
 }
 
-/* How to vote */
+/* How to vote: four steps, each numbered in a ballot box */
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step__head {
+  display: flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.85rem;
+}
+
+.step__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--graphite);
+  background: var(--ballot);
+}
+
+.step__box .pencil {
+  font-size: 1.75rem;
+  transform: rotate(-5deg) translateY(2px);
+}
+
+@media (min-width: 60rem) {
+  .step--wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.practice > p {
+  max-width: var(--measure);
+}
+
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
 }
 
 .button-row a {
@@ -844,15 +865,19 @@ main:focus {
 
 .button {
   display: inline-block;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.95rem;
-  padding: 0.6rem 1.1rem;
+  padding: 0.6rem 1rem;
+  border: 2px solid var(--ink);
   border-radius: var(--radius);
-  border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--on-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
   cursor: pointer;
+}
+
+.button:hover {
+  text-decoration: underline;
 }
 
 .button--quiet {
@@ -864,42 +889,16 @@ main:focus {
   list-style: none;
   margin: 0;
   padding: 0;
-  counter-reset: way;
-}
-
-.ways li {
-  position: relative;
-  padding-left: 2.25rem;
-  margin-bottom: 1rem;
-}
-
-.ways li::before {
-  counter-increment: way;
-  content: counter(way);
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: var(--radius);
-  background: var(--ballot);
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 0.9rem;
   display: grid;
-  place-items: center;
+  gap: 1.25rem;
 }
 
 .ways h4 {
-  margin-bottom: 0.2rem;
+  margin: 0 0 0.2rem;
 }
 
 .ways p {
   margin-bottom: 0.3rem;
-}
-
-.practice {
-  margin-top: 2.5rem;
 }
 
 .practice__official {
@@ -907,48 +906,47 @@ main:focus {
   font-weight: 700;
 }
 
+/* Practice ballot papers: green for the House, white with a thick line for the Senate. */
 .ballot-layout {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem 2.5rem;
   align-items: start;
 }
 
 @media (min-width: 60rem) {
   .ballot-layout {
-    grid-template-columns: minmax(0, 1fr) 20rem;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .ballot-layout:has(.ballot--house) {
+    grid-template-columns: minmax(0, 34rem) 19rem;
   }
 
   .feedback {
     position: sticky;
-    top: calc(var(--header-h) + 1rem);
+    top: calc(var(--header-h) + 1.5rem);
   }
 }
 
 .ballot {
-  background: var(--paper);
-  color: var(--graphite);
-  border: 2px solid var(--graphite);
-  border-radius: var(--radius);
-  padding: clamp(1rem, 3vw, 1.5rem);
   min-width: 0;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--rule);
+  background: var(--senate);
+  color: var(--graphite);
 }
 
 .ballot--house {
-  border-top: 10px solid #2e7d4f;
-}
-
-.ballot--senate {
-  border-top: 10px solid var(--rule);
+  background: var(--ballot);
 }
 
 .ballot__title {
-  font-family: var(--font);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .ballot__instruction {
-  font-size: 0.95rem;
-  color: var(--graphite-soft);
+  font-size: 0.9375rem;
 }
 
 .house-list,
@@ -962,26 +960,21 @@ main:focus {
   display: flex;
   gap: 0.85rem;
   align-items: center;
-  padding: 0.45rem 0;
-}
-
-.house-list .house-row + .house-row {
-  border-top: 1px solid var(--rule);
+  padding: 0.35rem 0;
 }
 
 .pref-box {
   flex: none;
   width: 2.75rem;
   height: 2.75rem;
-  font: inherit;
-  font-family: var(--font-pencil);
-  font-size: 1.5rem;
-  font-weight: 400;
-  color: var(--pencil);
-  text-align: center;
   border: 2px solid var(--graphite);
   border-radius: var(--radius);
   background: var(--paper);
+  color: var(--pencil);
+  font: inherit;
+  font-family: var(--font-pencil);
+  font-size: 1.5rem;
+  text-align: center;
 }
 
 .pref-box:focus-visible {
@@ -999,7 +992,7 @@ main:focus {
 }
 
 .candidate__party {
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--graphite-soft);
 }
 
@@ -1027,7 +1020,6 @@ main:focus {
 
 .senate-group {
   border: 1px solid var(--rule);
-  border-radius: var(--radius);
   padding: 0.6rem 0.75rem;
   min-width: 0;
 }
@@ -1055,7 +1047,7 @@ main:focus {
 .senate-group__letter {
   display: block;
   font-weight: 700;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
 }
 
 .senate-candidates {
@@ -1063,7 +1055,7 @@ main:focus {
 }
 
 .senate-candidates .candidate__name {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   line-height: 1.3;
 }
 
@@ -1076,45 +1068,35 @@ main:focus {
 .ballot-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.75rem;
   margin-top: 1rem;
 }
 
+/* Whether the practice vote would count, in plain sentences. Red only for "would not count". */
 .feedback {
-  border-radius: var(--radius);
-  padding: 1rem 1.2rem;
-  border: 2px solid var(--status);
-  color: var(--status);
-  background: var(--status-bg);
-}
-
-.feedback--meets-instructions {
   --status: var(--ink);
-  --status-bg: var(--paper);
-}
-
-.feedback--formal-by-savings {
-  --status: var(--ink);
-  --status-bg: var(--paper);
+  color: var(--graphite);
 }
 
 .feedback--informal {
   --status: var(--informal);
-  --status-bg: var(--paper);
 }
 
 .feedback__label {
-  color: var(--graphite);
-  font-size: 0.85rem;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--graphite-soft);
 }
 
 .feedback__status {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   align-items: center;
+  margin-bottom: 0.4rem;
+  color: var(--status);
+  font-size: 1.25rem;
   font-weight: 700;
-  font-size: 1.15rem;
+  line-height: 1.3;
 }
 
 .feedback__icon {
@@ -1123,13 +1105,12 @@ main:focus {
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: var(--radius);
   background: var(--status);
-  color: var(--status-bg);
+  color: var(--paper);
+  font-size: 1rem;
 }
 
 .feedback__message {
-  color: var(--graphite);
   margin: 0;
 }
 
@@ -1225,7 +1206,7 @@ main:focus {
   margin-top: 2rem;
 }
 
-.steps {
+.process-steps {
   list-style: none;
   margin: 1rem 0 0;
   padding: 0;
@@ -1235,18 +1216,18 @@ main:focus {
 }
 
 @media (min-width: 60rem) {
-  .steps {
+  .process-steps {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 
-.steps li {
+.process-steps li {
   counter-increment: step;
   border-top: 3px solid var(--ink);
   padding-top: 0.75rem;
 }
 
-.steps li::before {
+.process-steps li::before {
   content: counter(step, decimal-leading-zero);
   display: block;
   color: var(--ink);
@@ -1254,7 +1235,7 @@ main:focus {
   font-size: 0.85rem;
 }
 
-.steps p {
+.process-steps p {
   font-size: 0.95rem;
   color: var(--graphite-soft);
 }
