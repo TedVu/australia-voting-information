@@ -197,11 +197,11 @@ try {
   }));
   check(
     'Enter on Tiếng Việt sets html[lang=vi], the title and the Vietnamese hero',
-    viState.lang === 'vi' && viState.title === 'Cẩm nang Bầu cử Úc' && viState.hero === 'Hiểu rõ trước khi bỏ phiếu.' && viState.pressed === 'true' && viState.focused === 'vi',
+    viState.lang === 'vi' && viState.title === 'Cẩm nang Bầu cử Úc' && viState.hero === 'Bầu cử ở Úc diễn ra như thế nào' && viState.pressed === 'true' && viState.focused === 'vi',
     viState,
   );
   const viNext = await vi.locator('.hero__next').innerText();
-  check('Vietnamese hero countdown reads naturally', /^Sắp tới: .+, (còn \d+ ngày nữa|hôm nay)\.$/.test(viNext), viNext);
+  check('Vietnamese hero countdown reads naturally', /^Cuộc bầu cử tiếp theo: .+, (còn \d+ ngày nữa|hôm nay)\.$/.test(viNext), viNext);
   const viDate = await vi.locator('.timeline__date').first().innerText();
   check('dates use vi formatting', /tháng \d+/.test(viDate), viDate);
   const footerLink = await vi.locator('.site-footer a').getAttribute('href');
@@ -230,7 +230,7 @@ try {
 
   await vi.reload({ waitUntil: 'networkidle' });
   const afterReload = await vi.evaluate(() => ({ lang: document.documentElement.lang, hero: document.querySelector('.hero__title')?.textContent }));
-  check('Vietnamese persists after a reload', afterReload.lang === 'vi' && afterReload.hero === 'Hiểu rõ trước khi bỏ phiếu.', afterReload);
+  check('Vietnamese persists after a reload', afterReload.lang === 'vi' && afterReload.hero === 'Bầu cử ở Úc diễn ra như thế nào', afterReload);
   await vi.locator('.lang-switch button[lang="en-AU"]').focus();
   await vi.keyboard.press('Space');
   const backToEnglish = await vi.evaluate(() => ({ lang: document.documentElement.lang, title: document.title }));

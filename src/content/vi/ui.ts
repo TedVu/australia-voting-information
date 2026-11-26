@@ -16,29 +16,28 @@ export const ui: UiStrings = {
     sources: 'Nguồn',
   },
   hero: {
-    title: 'Hiểu rõ trước khi bỏ phiếu.',
-    lede: 'Tìm hiểu cách hệ thống chính trị Úc vận hành, các đảng chính nói họ chủ trương gì, cách điền lá phiếu cho đúng, và khi nào có các cuộc bầu cử tiếp theo.',
+    title: 'Bầu cử ở Úc diễn ra như thế nào',
+    lede: 'Trang này giải thích quốc hội được bầu ra như thế nào, năm đảng đã nói gì trong cuộc bầu cử liên bang tháng 5 năm 2025, cách điền lá phiếu để lá phiếu của quý vị được tính, và khi nào có các cuộc bầu cử tiếp theo.',
     nonPartisan:
       'Trang này không thiên vị đảng phái nào. Trang chỉ giải thích và so sánh, không bao giờ khuyên quý vị nên bầu cho ai. Mỗi thông tin đều có đường dẫn đến nguồn.',
     notAffiliated:
       'Đây là tài liệu hướng dẫn độc lập, không liên kết với Ủy ban Bầu cử Úc (Australian Electoral Commission, AEC) hay bất kỳ đảng nào.',
-    nextElection: (name, when) => `Sắp tới: ${name}, ${when}.`,
+    nextElection: (name, when) => `Cuộc bầu cử tiếp theo: ${name}, ${when}.`,
     ballotLabel: (boxes) => `Một lá phiếu Hạ viện (House of Representatives) với cả ${boxes} ô đã được đánh số bằng bút chì, từ 1 đến ${boxes}.`,
   },
   sections: {
     system: {
       title: 'Hệ thống vận hành như thế nào',
-      intro:
-        'Những điều cơ bản về ai điều hành nước Úc, quốc hội được bầu ra như thế nào, và lá phiếu của quý vị được kiểm ra sao.',
+      intro: 'Ai làm luật ở Úc, quốc hội được bầu ra như thế nào và lá phiếu được kiểm ra sao.',
     },
     parties: {
       title: 'Các đảng',
       intro:
-        'Tổng quan về năm đảng thường được nhắc đến nhiều nhất trên tin tức, theo cách các đảng tự mô tả, cùng với các ứng cử viên độc lập và đảng nhỏ.',
+        'Năm đảng thường được nhắc đến nhiều nhất trên tin tức, theo cách các đảng tự mô tả, và vị trí của các ứng cử viên độc lập và đảng nhỏ.',
     },
     'how-to-vote': {
       title: 'Cách bỏ phiếu',
-      intro: 'Hãy chắc chắn quý vị đã ghi danh, chọn cách bỏ phiếu, và tập điền lá phiếu.',
+      intro: 'Những việc quý vị cần làm trước và trong ngày bầu cử, theo thứ tự.',
     },
     dates: {
       title: 'Ngày quan trọng',
@@ -60,7 +59,7 @@ export const ui: UiStrings = {
     orderNote: 'Các đảng được liệt kê theo thứ tự chữ cái. Thứ tự này không nói lên quy mô, vị thế hay giá trị của đảng.',
     currentMembers:
       'Trang này không liệt kê lãnh đạo hay thành viên của các đảng, vì họ có thể thay đổi. Hãy xem danh sách hiện tại trên trang web của Quốc hội Úc (Parliament of Australia).',
-    compareTitle: 'So sánh lập trường đã nêu',
+    compareTitle: 'So sánh những gì các đảng đã nói',
     compareIntro: 'Xem tất cả các đảng về một vấn đề, hoặc hai đảng về mọi vấn đề.',
     stancesFraming: 'Theo những gì đã nêu trong cuộc bầu cử liên bang tháng 5 năm 2025',
     stancesNote:
@@ -78,8 +77,8 @@ export const ui: UiStrings = {
     enrolTitle: 'Kiểm tra việc ghi danh',
     checkEnrolment: 'Kiểm tra ghi danh của tôi',
     enrol: 'Ghi danh hoặc cập nhật thông tin',
-    waysTitle: 'Các cách bỏ phiếu',
-    bringTitle: 'Vào ngày bỏ phiếu',
+    waysTitle: 'Chọn cách bỏ phiếu',
+    bringTitle: 'Tại địa điểm bỏ phiếu',
     practiceTitle: 'Tập điền lá phiếu',
     practiceIntro:
       'Nhập số vào các ô để xem lá phiếu của quý vị có được tính theo quy định liên bang hay không. Những gì quý vị nhập không rời khỏi trang này.',

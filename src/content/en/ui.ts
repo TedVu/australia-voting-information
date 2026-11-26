@@ -15,28 +15,28 @@ export const ui: UiStrings = {
     sources: 'Sources',
   },
   hero: {
-    title: 'Vote informed.',
-    lede: 'Learn how Australia’s political system works, what the main parties say they stand for, how to fill in your ballot correctly, and when the next elections are.',
+    title: 'How voting works in Australia',
+    lede: 'This guide explains how parliament is elected, what five parties said at the May 2025 federal election, how to fill in your ballot papers so your vote counts, and when the next elections are.',
     nonPartisan:
       'This site is non-partisan. It explains and compares, and never tells you who to vote for. Every claim links to its source.',
     notAffiliated:
       'This is an independent guide and is not affiliated with the Australian Electoral Commission (AEC) or any party.',
-    nextElection: (name, when) => `Next up: ${name}, ${when}.`,
+    nextElection: (name, when) => `Next election: ${name}, ${when}.`,
     ballotLabel: (boxes) => `A House of Representatives ballot paper with all ${boxes} boxes numbered in pencil, from 1 to ${boxes}.`,
   },
   sections: {
     system: {
       title: 'How the system works',
-      intro: 'The basics of who governs Australia, how parliament is chosen, and how your vote is counted.',
+      intro: 'Who makes laws in Australia, how parliament is elected and how votes are counted.',
     },
     parties: {
       title: 'The parties',
       intro:
-        'An overview of the five parties most often in the news, in their own terms, plus independents and minor parties.',
+        'The five parties most often in the news, described in their own terms, and where independents and minor parties fit in.',
     },
     'how-to-vote': {
       title: 'How to vote',
-      intro: 'Make sure you are enrolled, choose how to vote, and practise filling in your ballot papers.',
+      intro: 'What to do before and on election day, in order.',
     },
     dates: {
       title: 'Key dates',
@@ -57,7 +57,7 @@ export const ui: UiStrings = {
     orderNote: 'Parties are listed alphabetically. The order says nothing about size, standing or merit.',
     currentMembers:
       'This site does not list party leaders or members, because they change. See the current list on the Parliament of Australia website.',
-    compareTitle: 'Compare stated positions',
+    compareTitle: 'Compare what the parties said',
     compareIntro: 'See every party on one issue, or two parties across every issue.',
     stancesFraming: 'As stated at the May 2025 federal election',
     stancesNote:
@@ -75,9 +75,9 @@ export const ui: UiStrings = {
     enrolTitle: 'Check your enrolment',
     checkEnrolment: 'Check my enrolment',
     enrol: 'Enrol or update details',
-    waysTitle: 'Ways to vote',
-    bringTitle: 'On the day',
-    practiceTitle: 'Practise your ballot',
+    waysTitle: 'Choose how to vote',
+    bringTitle: 'At the polling place',
+    practiceTitle: 'Practise filling in your ballot',
     practiceIntro:
       'Type numbers into the boxes to see whether your vote would count under federal rules. Nothing you enter leaves this page.',
     fictionalNote: 'All candidates and parties on these practice ballots are fictional.',
