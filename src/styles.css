@@ -546,62 +546,64 @@ main:focus {
   border-top: 4px solid var(--ink);
 }
 
-.vote-grid,
-.party-grid {
+.vote-grid {
   display: grid;
   gap: 1rem;
 }
 
 @media (min-width: 48rem) {
-  .vote-grid,
-  .party-grid {
+  .vote-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
   }
 }
 
 @media (min-width: 72rem) {
-  .party-grid,
   .vote-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 /* Parties */
-.party-card {
-  border-top: 5px solid var(--party, var(--rule));
-  display: flex;
-  flex-direction: column;
+.party-swatch {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--party);
 }
 
-.party-card--neutral {
-  border-top-color: var(--graphite-soft);
+.party-name,
+.party__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }
 
-.party-card__header {
+.party__name {
   display: flex;
-  gap: 0.75rem;
   align-items: flex-start;
 }
 
-.party-card__header h3 {
-  margin-bottom: 0.15rem;
+.party__name .party-swatch {
+  margin-top: 0.45em;
 }
 
-.party-swatch {
-  flex: none;
-  display: inline-block;
-  width: 0.85rem;
-  height: 0.85rem;
-  margin-top: 0.35rem;
-  border-radius: var(--radius);
-  background: var(--party, var(--graphite-soft));
+.rail__head .meta {
+  margin: 0.35rem 0 0;
 }
 
-.party-card h4 {
-  margin-top: 0.5rem;
-  color: var(--graphite-soft);
-  font-size: 0.85rem;
+.party__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+  font-weight: 500;
+}
+
+.rail h4 {
+  font-size: 1rem;
+  margin: 1.25rem 0 0.4rem;
 }
 
 .values {
@@ -613,59 +615,50 @@ main:focus {
   margin-bottom: 0.3rem;
 }
 
-.party-card__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-top: auto;
-  font-weight: 700;
-}
-
 .compare {
-  margin-top: 2rem;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
-.framing {
-  background: var(--ballot);
-  border-radius: var(--radius);
-  padding: 0.75rem 1rem;
-  font-size: 0.95rem;
+.compare > p {
+  max-width: var(--measure);
 }
 
+/* Tabs */
 .tabs__list {
-  /* Equal columns: a long label wraps inside its own tab instead of pushing the next tab onto a new row. */
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  margin: 1rem 0;
-  background: var(--ballot);
-  border-radius: var(--radius);
-  width: fit-content;
-  max-width: 100%;
+  display: flex;
+  gap: 1.75rem;
+  margin: 1.5rem 0;
+  border-bottom: 1px solid var(--rule);
 }
 
 .tabs__tab {
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 700;
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-bottom: -1px;
+  padding: 0.6rem 0;
   border: 0;
-  border-radius: var(--radius);
-  padding: 0.5rem 1rem;
-  background: transparent;
+  border-bottom: 3px solid transparent;
+  background: none;
   color: var(--graphite-soft);
+  font: inherit;
+  font-weight: 500;
   line-height: 1.3;
-  text-wrap: balance;
+  text-align: left;
   cursor: pointer;
 }
 
-.tabs__tab[aria-selected='true'] {
-  background: var(--paper);
+.tabs__tab:hover {
   color: var(--graphite);
 }
 
-.chips {
+.tabs__tab[aria-selected='true'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  font-weight: 700;
+}
+
+/* Radio choices drawn as boxes */
+.choices {
   border: 0;
   padding: 0;
   margin: 0 0 1rem;
@@ -674,17 +667,17 @@ main:focus {
   gap: 0.5rem;
 }
 
-.chips legend {
+.choices legend {
   font-weight: 700;
   margin-bottom: 0.5rem;
   padding: 0;
 }
 
-.chip {
+.choice {
   position: relative;
 }
 
-.chip input {
+.choice input {
   position: absolute;
   opacity: 0;
   inset: 0;
@@ -692,77 +685,133 @@ main:focus {
   cursor: pointer;
 }
 
-.chip span {
+.choice span {
   display: inline-block;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--rule);
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--graphite-soft);
   border-radius: var(--radius);
-  background: var(--paper);
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
 }
 
-.chip input:checked + span {
+.choice input:checked + span {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--on-ink);
-  font-weight: 700;
 }
 
-.chip input:focus-visible + span {
+.choice input:focus-visible + span {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
 
 .compare__issue-description {
+  max-width: var(--measure);
   color: var(--graphite-soft);
 }
 
-.stance-grid {
-  display: grid;
-  gap: 0.75rem;
+/* Compare tables: issues or parties down the side, stated positions in the cells. */
+.compare-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
 }
 
-@media (min-width: 48rem) {
-  .stance-grid {
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  }
+.compare-table th,
+.compare-table td {
+  padding: 1rem 2rem 1.25rem 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
 }
 
-.stance,
-.pair-cell {
-  border: 1px solid var(--rule);
-  border-left: 5px solid var(--party);
-  border-radius: var(--radius);
-  padding: 0.9rem 1rem;
+.compare-table thead th {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 1;
+  padding-block: 0.6rem;
+  border-top: 0;
+  border-bottom: 2px solid var(--graphite);
   background: var(--paper);
-  min-width: 0;
+  font-size: 0.875rem;
 }
 
-.stance__title {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  font-size: 1.05rem;
+.compare-table th:first-child {
+  width: 13rem;
 }
 
-.stance__title .party-swatch {
-  margin-top: 0;
+.compare-table td p {
+  margin: 0 0 0.5rem;
 }
 
-.stance__source {
-  font-size: 0.85rem;
+.compare-table .cite {
   margin: 0;
+}
+
+.compare-table__party {
+  display: none;
+}
+
+.cite {
+  font-size: 0.875rem;
+}
+
+/* Narrow screens: each row stacks, and each position carries its party's name. */
+@media (max-width: 47.99rem) {
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table th,
+  .compare-table td {
+    display: block;
+    width: auto;
+  }
+
+  .compare-table thead {
+    display: none;
+  }
+
+  .compare-table tr {
+    padding: 1.25rem 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .compare-table th:first-child {
+    width: auto;
+    margin-bottom: 0.5rem;
+  }
+
+  .compare-table--pair tbody th {
+    font-size: 1.25rem;
+  }
+
+  .compare-table td + td {
+    margin-top: 1.25rem;
+  }
+
+  .compare-table .compare-table__party {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
 }
 
 .pair-pickers {
   display: grid;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 @media (min-width: 40rem) {
   .pair-pickers {
     grid-template-columns: 1fr 1fr;
+    max-width: 44rem;
   }
 }
 
@@ -780,60 +829,6 @@ main:focus {
   border-radius: var(--radius);
   background: var(--paper);
   color: var(--graphite);
-}
-
-.pair-row {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.pair-row--head {
-  display: none;
-}
-
-.pair-issue {
-  padding: 1rem 0;
-  border-top: 1px solid var(--rule);
-}
-
-.pair-issue__title {
-  font-family: var(--font);
-  font-size: 1.15rem;
-}
-
-.pair-cell__party {
-  font-weight: 700;
-  margin-bottom: 0.35rem;
-}
-
-@media (min-width: 48rem) {
-  .pair-row {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .pair-row--head {
-    display: grid;
-    position: sticky;
-    top: var(--header-h);
-    background: var(--paper);
-    padding: 0.5rem 0;
-    z-index: 1;
-  }
-
-  .pair-head {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    font-weight: 700;
-  }
-
-  .pair-head .party-swatch {
-    margin-top: 0;
-  }
-
-  .pair-cell__party {
-    display: none;
-  }
 }
 
 /* How to vote */

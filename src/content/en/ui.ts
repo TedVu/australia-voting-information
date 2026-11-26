@@ -66,6 +66,8 @@ export const ui: UiStrings = {
     modeByIssue: 'One issue, every party',
     modeTwoParties: 'Two parties, every issue',
     issuePicker: 'Issue',
+    partyColumn: 'Party',
+    stanceColumn: 'What the party said',
     partyPicker: (slot) => (slot === 1 ? 'First party' : 'Second party'),
     source: 'Source',
   },

@@ -6,75 +6,109 @@ import { SourceLink, SourceList } from './Links';
 import { Section } from './Section';
 import { Tabs } from './Tabs';
 
-const accent = (party: PartyId) => ({ '--party': PARTIES[party].colour }) as CSSProperties;
+/** A small square in the party's colour. The name beside it always identifies the party. */
+function Swatch({ party }: { party: PartyId }) {
+  return <span className="party-swatch" style={{ '--party': PARTIES[party].colour } as CSSProperties} aria-hidden="true" />;
+}
 
-function PartyCard({ id }: { id: PartyId }) {
+function PartyName({ party }: { party: PartyId }) {
+  const content = useContent();
+  return (
+    <span className="party-name">
+      <Swatch party={party} />
+      {content.parties[party].shortName}
+    </span>
+  );
+}
+
+function PartyEntry({ id }: { id: PartyId }) {
   const content = useContent();
   const text = content.parties[id];
   const data = PARTIES[id];
   const t = content.ui.parties;
   return (
-    <article className="card party-card" style={accent(id)} aria-labelledby={`party-${id}`}>
-      <header className="party-card__header">
-        <span className="party-swatch" aria-hidden="true" />
-        <div>
-          <h3 id={`party-${id}`}>{text.name}</h3>
-          <p className="meta">{t.founded(data.founded)}</p>
-        </div>
-      </header>
-      <p>{text.summary}</p>
-      <h4>{t.values}</h4>
-      <ul className="values">
-        {text.coreValues.map((v) => (
-          <li key={v}>{v}</li>
-        ))}
-      </ul>
-      <p className="party-card__links">
-        <SourceLink id={data.website}>{t.website}</SourceLink>
-        <SourceLink id={data.policyPage}>{t.policies}</SourceLink>
-      </p>
-      <SourceList ids={[data.valuesSource]} />
+    <article className="rail party" aria-labelledby={`party-${id}`}>
+      <div className="rail__head">
+        <h3 id={`party-${id}`} className="party__name">
+          <Swatch party={id} />
+          {text.name}
+        </h3>
+        <p className="meta">{t.founded(data.founded)}</p>
+        <p className="party__links">
+          <SourceLink id={data.website}>{t.website}</SourceLink>
+          <SourceLink id={data.policyPage}>{t.policies}</SourceLink>
+        </p>
+      </div>
+      <div className="rail__body">
+        <p>{text.summary}</p>
+        <h4>{t.values}</h4>
+        <ul className="values">
+          {text.coreValues.map((v) => (
+            <li key={v}>{v}</li>
+          ))}
+        </ul>
+        <SourceList ids={[data.valuesSource]} />
+      </div>
     </article>
   );
 }
 
-function StanceCard({ party, issue }: { party: PartyId; issue: IssueId }) {
+/** One party's stated position on one issue, with its source. */
+function StanceCell({ party, issue, labelled = false }: { party: PartyId; issue: IssueId; labelled?: boolean }) {
   const content = useContent();
   const stance = content.stances[party][issue];
   return (
-    <article className="stance" style={accent(party)}>
-      <h4 className="stance__title">
-        <span className="party-swatch" aria-hidden="true" />
-        {content.parties[party].shortName}
-      </h4>
+    <td>
+      {labelled && (
+        <p className="compare-table__party">
+          <PartyName party={party} />
+        </p>
+      )}
       <p>{stance.summary}</p>
-      <p className="stance__source">
+      <p className="cite">
         <SourceLink id={stance.source}>{content.ui.sourceLink(content.sourceLabels[stance.source])}</SourceLink>
       </p>
-    </article>
+    </td>
   );
 }
 
 function IssueCompare() {
   const content = useContent();
+  const t = content.ui.parties;
   const [issue, setIssue] = useState<IssueId>(ISSUE_ORDER[0]);
   const name = useId();
   return (
     <>
-      <fieldset className="chips">
-        <legend>{content.ui.parties.issuePicker}</legend>
+      <fieldset className="choices">
+        <legend>{t.issuePicker}</legend>
         {ISSUE_ORDER.map((id) => (
-          <label key={id} className="chip">
+          <label key={id} className="choice">
             <input type="radio" name={name} value={id} checked={issue === id} onChange={() => setIssue(id)} />
             <span>{content.issues[id].label}</span>
           </label>
         ))}
       </fieldset>
       <p className="compare__issue-description">{content.issues[issue].description}</p>
-      <div className="stance-grid" aria-live="polite">
-        {PARTY_ORDER.map((party) => (
-          <StanceCard key={party} party={party} issue={issue} />
-        ))}
+      <div aria-live="polite">
+        <table className="compare-table compare-table--issue">
+          <caption className="visually-hidden">{content.issues[issue].label}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{t.partyColumn}</th>
+              <th scope="col">{t.stanceColumn}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PARTY_ORDER.map((party) => (
+              <tr key={party}>
+                <th scope="row">
+                  <PartyName party={party} />
+                </th>
+                <StanceCell party={party} issue={issue} />
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </>
   );
@@ -106,36 +140,28 @@ function PairCompare() {
         <PartySelect slot={1} value={pair[0]} onChange={(id) => setPair([id, pair[1]])} />
         <PartySelect slot={2} value={pair[1]} onChange={(id) => setPair([pair[0], id])} />
       </div>
-      <div className="pair-table">
-        <div className="pair-row pair-row--head" aria-hidden="true">
-          {pair.map((party, i) => (
-            <div key={`${party}-${i}`} className="pair-head" style={accent(party)}>
-              <span className="party-swatch" />
-              {content.parties[party].shortName}
-            </div>
-          ))}
-        </div>
-        {ISSUE_ORDER.map((issue) => (
-          <section key={issue} className="pair-issue" aria-labelledby={`pair-${issue}`}>
-            <h4 id={`pair-${issue}`} className="pair-issue__title">
-              {content.issues[issue].label}
-            </h4>
-            <div className="pair-row">
+      <table className="compare-table compare-table--pair">
+        <thead>
+          <tr>
+            <th scope="col">{content.ui.parties.issuePicker}</th>
+            {pair.map((party, i) => (
+              <th key={`${party}-${i}`} scope="col">
+                <PartyName party={party} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {ISSUE_ORDER.map((issue) => (
+            <tr key={issue}>
+              <th scope="row">{content.issues[issue].label}</th>
               {pair.map((party, i) => (
-                <div key={`${party}-${i}`} className="pair-cell" style={accent(party)}>
-                  <p className="pair-cell__party">{content.parties[party].shortName}</p>
-                  <p>{content.stances[party][issue].summary}</p>
-                  <p className="stance__source">
-                    <SourceLink id={content.stances[party][issue].source}>
-                      {content.ui.sourceLink(content.sourceLabels[content.stances[party][issue].source])}
-                    </SourceLink>
-                  </p>
-                </div>
+                <StanceCell key={`${party}-${i}`} party={party} issue={issue} labelled />
               ))}
-            </div>
-          </section>
-        ))}
-      </div>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   );
 }
@@ -149,12 +175,14 @@ export function PartiesSection() {
   return (
     <Section id="parties">
       <p className="note">{t.orderNote}</p>
-      <div className="party-grid">
-        {PARTY_ORDER.map((id) => (
-          <PartyCard key={id} id={id} />
-        ))}
-        <article className="card party-card party-card--neutral" aria-labelledby="party-independents">
+      {PARTY_ORDER.map((id) => (
+        <PartyEntry key={id} id={id} />
+      ))}
+      <article className="rail party" aria-labelledby="party-independents">
+        <div className="rail__head">
           <h3 id="party-independents">{content.independents.title}</h3>
+        </div>
+        <div className="rail__body">
           {content.independents.paragraphs.map((p) => (
             <p key={p}>{p}</p>
           ))}
@@ -164,16 +192,16 @@ export function PartiesSection() {
             ))}
           </ul>
           <SourceList ids={content.independents.sources} />
-        </article>
-      </div>
+        </div>
+      </article>
       <p className="note">
         {t.currentMembers} <SourceLink id="aphMembers" />
       </p>
 
-      <div className="compare card">
+      <div className="compare">
         <h3>{t.compareTitle}</h3>
         <p>{t.compareIntro}</p>
-        <p className="framing">
+        <p>
           <strong>{t.stancesFraming}.</strong> {t.stancesNote}
         </p>
         <Tabs

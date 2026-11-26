@@ -69,6 +69,8 @@ export const ui: UiStrings = {
     modeByIssue: 'Một vấn đề, mọi đảng',
     modeTwoParties: 'Hai đảng, mọi vấn đề',
     issuePicker: 'Vấn đề',
+    partyColumn: 'Đảng',
+    stanceColumn: 'Những gì đảng đã nói',
     partyPicker: (slot) => (slot === 1 ? 'Đảng thứ nhất' : 'Đảng thứ hai'),
     source: 'Nguồn',
   },

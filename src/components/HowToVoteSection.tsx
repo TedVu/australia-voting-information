@@ -32,7 +32,7 @@ export function HowToVoteSection() {
               <li key={way.title}>
                 <h4>{way.title}</h4>
                 <p>{way.detail}</p>
-                <p className="stance__source">
+                <p className="cite">
                   <SourceLink id={way.source}>{ui.sourceLink(sourceLabels[way.source])}</SourceLink>
                 </p>
               </li>

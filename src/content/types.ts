@@ -83,6 +83,8 @@ export type UiStrings = {
     modeByIssue: string;
     modeTwoParties: string;
     issuePicker: string;
+    partyColumn: string;
+    stanceColumn: string;
     partyPicker: (slot: 1 | 2) => string;
     source: string;
   };

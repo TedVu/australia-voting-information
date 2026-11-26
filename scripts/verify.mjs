@@ -121,10 +121,10 @@ try {
 
   // Compare view.
   await desktop.getByRole('radio', { name: 'Housing' }).check();
-  const stanceCount = await desktop.locator('.stance-grid .stance').count();
+  const stanceCount = await desktop.locator('.compare-table--issue tbody tr').count();
   check('issue compare shows one stance per party', stanceCount === 5, stanceCount);
   await desktop.getByRole('tab', { name: 'Two parties, every issue' }).click();
-  const pairIssues = await desktop.locator('.pair-issue').count();
+  const pairIssues = await desktop.locator('.compare-table--pair tbody tr').count();
   check('two-party compare lists every issue', pairIssues === 8, pairIssues);
   await desktop.locator('.compare').screenshot({ path: `${OUT}/compare-two-parties.png`, style: shotStyle });
   await desktop.getByRole('tab', { name: 'One issue, every party' }).click();
@@ -217,7 +217,7 @@ try {
   check('Vietnamese Senate example meets instructions', /Đúng theo hướng dẫn/.test(viSenate), viSenate);
   await vi.locator('#how-to-vote .ballot-layout').screenshot({ path: `${OUT}/vi-ballot-senate.png`, style: shotStyle });
 
-  const fonts = await renderedFonts(vi, ['.site-header__name', '.hero__title', '.hero__lede', '#system h2', '.topic h3', '.stance p', '.feedback__message']);
+  const fonts = await renderedFonts(vi, ['.site-header__name', '.hero__title', '.hero__lede', '#system h2', '.topic h3', '.compare-table td p', '.feedback__message']);
   check('Vietnamese text renders in one font per element (no glyph fallback)', Object.values(fonts).every((f) => f.length === 1), fonts);
 
   const viWidths = await pageWidths(vi);
