@@ -102,7 +102,7 @@ export const ui: UiStrings = {
     today: 'today',
     inDays: (n) => `in ${days(n)}`,
     daysAgo: (n) => `${days(n)} ago`,
-    windowOpens: (date, n) => `earliest ${date}, ${days(n)} away`,
+    windowOpens: (_date, n) => `earliest in ${days(n)}`,
     windowOpen: (latest) => `can be called any time, latest ${latest}`,
     between: (earliest, latest) => `Between ${earliest} and ${latest}`,
     heldOn: (date) => `Held ${date}`,
