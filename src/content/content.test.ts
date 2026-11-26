@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { JURISDICTIONS } from './dates';
 import { BALLOT_SOURCES, OFFICIAL_INFO } from './links';
-import { locales } from './index';
+import { locales, type LocaleId } from './index';
 import { ISSUE_ORDER } from './issues';
 import { PARTIES, PARTY_ORDER } from './parties';
 import { SOURCES, type SourceId } from './sources';
@@ -33,6 +33,9 @@ describe('source registry', () => {
   });
 });
 
+/** How each locale opens a stance, so every summary reads as the party's own claim. */
+const ATTRIBUTION: Record<LocaleId, RegExp> = { en: /^The party /, vi: /^Đảng này / };
+
 describe.each(Object.entries(locales))('%s locale', (_name, content) => {
   it('labels every source', () => {
     for (const id of sourceIds) expect(content.sourceLabels[id].trim()).not.toBe('');
@@ -44,6 +47,14 @@ describe.each(Object.entries(locales))('%s locale', (_name, content) => {
         const stance = content.stances[party][issue];
         expect(stance.summary.trim(), `${party} / ${issue}`).not.toBe('');
         expect(SOURCES[stance.source].url).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it('attributes every stance to the party', () => {
+    for (const party of PARTY_ORDER) {
+      for (const issue of ISSUE_ORDER) {
+        expect(content.stances[party][issue].summary, `${party} / ${issue}`).toMatch(ATTRIBUTION[_name as LocaleId]);
       }
     }
   });
@@ -96,5 +107,50 @@ describe('fixed orders', () => {
 
   it('lists each issue exactly once', () => {
     expect(new Set(ISSUE_ORDER).size).toBe(Object.keys(locales.en.issues).length);
+  });
+});
+
+/** Arguments for every message function: a finding with each field set, which also prints as a number. */
+const probe = { boxes: 5, number: 2, blanks: 2, counted: 3, otherLineIgnored: true, toString: () => '7' };
+
+/** Keys whose values are ids or tags, which every locale shares. */
+const SHARED_KEYS = new Set(['id', 'source', 'sources', 'locale']);
+
+/**
+ * Text that stays the same in every language: party and place names as voters see them on
+ * ballots and signage, and bare numbers.
+ */
+const SAME_IN_EVERY_LOCALE = new Set([
+  ...PARTY_ORDER.flatMap((party) => [locales.en.parties[party].name, locales.en.parties[party].shortName]),
+  'Victoria',
+  'New South Wales',
+  'Queensland',
+  'Tasmania',
+]);
+const isNumeric = (text: string) => /^[\d\s/.,%$]+$/.test(text);
+
+/** Paths where a translation repeats the English text, or where its shape differs from English. */
+function untranslated(en: unknown, other: unknown, path: string, found: string[] = []): string[] {
+  if (typeof en === 'function' && typeof other === 'function') {
+    return untranslated(en(probe, probe), other(probe, probe), `${path}()`, found);
+  }
+  if (typeof en === 'string' && typeof other === 'string') {
+    if (en === other && !SAME_IN_EVERY_LOCALE.has(en) && !isNumeric(en)) found.push(`${path}: ${en}`);
+  } else if (Array.isArray(en) && Array.isArray(other)) {
+    if (en.length !== other.length) found.push(`${path}: ${en.length} items in English, ${other.length} here`);
+    en.forEach((item, i) => untranslated(item, other[i], `${path}[${i}]`, found));
+  } else if (en && other && typeof en === 'object' && typeof other === 'object') {
+    for (const [key, value] of Object.entries(en)) {
+      if (!SHARED_KEYS.has(key)) untranslated(value, (other as Record<string, unknown>)[key], `${path}.${key}`, found);
+    }
+  } else if (en !== other) {
+    found.push(`${path}: type differs`);
+  }
+  return found;
+}
+
+describe.each(Object.entries(locales).filter(([id]) => id !== 'en'))('%s translation', (_name, content) => {
+  it('translates every English string, apart from names and numbers that stay the same', () => {
+    expect(untranslated(locales.en, content, 'content')).toEqual([]);
   });
 });
