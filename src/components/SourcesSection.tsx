@@ -11,23 +11,23 @@ export function SourcesSection() {
   const { ui } = content;
   return (
     <Section id="sources">
-      <div className="sources-grid">
-        {SOURCE_GROUP_ORDER.map((group) => (
-          <section key={group} aria-labelledby={`sources-${group}`}>
+      {SOURCE_GROUP_ORDER.map((group) => (
+        <section key={group} className="rail" aria-labelledby={`sources-${group}`}>
+          <div className="rail__head">
             <h3 id={`sources-${group}`}>{ui.sourcesSection.groups[group]}</h3>
-            <ul className="sources">
-              {ids
-                .filter((id) => SOURCES[id].group === group)
-                .map((id) => (
-                  <li key={id}>
-                    <SourceLink id={id} />
-                    <span className="sources__host">{new URL(resolveSource(content, id).url).hostname.replace(/^www\./, '')}</span>
-                  </li>
-                ))}
-            </ul>
-          </section>
-        ))}
-      </div>
+          </div>
+          <ul className="rail__body sources">
+            {ids
+              .filter((id) => SOURCES[id].group === group)
+              .map((id) => (
+                <li key={id}>
+                  <SourceLink id={id} />
+                  <span className="sources__host">{new URL(resolveSource(content, id).url).hostname.replace(/^www\./, '')}</span>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
     </Section>
   );
 }
