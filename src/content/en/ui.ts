@@ -129,6 +129,7 @@ export const ui: UiStrings = {
       'For official information about enrolling and voting, check the Australian Electoral Commission at aec.gov.au or your state or territory electoral commission.',
     nonPartisan: 'Non-partisan and independent. Not affiliated with the AEC or any political party.',
   },
+  sourcesLabel: 'Sources',
   sourceLink: (label) => `Source: ${label}`,
   opensInNewTab: '(opens in a new tab)',
 };

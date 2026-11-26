@@ -129,6 +129,7 @@ export type UiStrings = {
     checkAec: string;
     nonPartisan: string;
   };
+  sourcesLabel: string;
   sourceLink: (label: string) => string;
   opensInNewTab: string;
 };
