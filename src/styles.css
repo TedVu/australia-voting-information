@@ -28,6 +28,12 @@
   --header-h: 3.5rem;
 }
 
+/* Vietnamese stacks diacritics (ầ, ữ, Ở). Georgia and Book Antiqua lack some of them on Windows,
+   and Iowan Old Style is unverified, so Vietnamese uses only serif faces that draw every one. */
+:root:lang(vi) {
+  --font-display: 'Palatino Linotype', 'Times New Roman', 'Noto Serif', serif;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #141218;
@@ -230,6 +236,17 @@ main:focus {
   scrollbar-width: none;
   margin-left: calc(var(--gutter) * -1);
   padding-left: var(--gutter);
+}
+
+/* Below 60rem the nav scrolls sideways. The fade shows there is more to scroll to. */
+@media (max-width: 59.99rem) {
+  .site-nav {
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+
+  .site-nav ul {
+    padding-right: 1.5rem;
+  }
 }
 
 .site-nav::-webkit-scrollbar {
@@ -529,13 +546,15 @@ main:focus {
 }
 
 .tabs__list {
-  display: flex;
-  flex-wrap: wrap;
+  /* Equal columns: a long label wraps inside its own tab instead of pushing the next tab onto a new row. */
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 0.25rem;
   padding: 0.25rem;
   margin: 1rem 0;
   background: var(--surface-2);
-  border-radius: 999px;
+  border-radius: 1.4rem;
   width: fit-content;
   max-width: 100%;
 }
@@ -545,10 +564,12 @@ main:focus {
   font-size: 0.95rem;
   font-weight: 600;
   border: 0;
-  border-radius: 999px;
+  border-radius: 1.15rem;
   padding: 0.5rem 1rem;
   background: transparent;
   color: var(--ink-muted);
+  line-height: 1.3;
+  text-wrap: balance;
   cursor: pointer;
 }
 
