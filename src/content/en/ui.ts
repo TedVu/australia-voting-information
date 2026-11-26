@@ -1,0 +1,134 @@
+import type { UiStrings } from '../types';
+
+const days = (n: number) => (n === 1 ? '1 day' : `${n} days`);
+
+export const ui: UiStrings = {
+  siteName: 'Vote Informed Australia',
+  skipToContent: 'Skip to main content',
+  navLabel: 'Sections',
+  nav: {
+    system: 'The system',
+    parties: 'Parties',
+    'how-to-vote': 'How to vote',
+    dates: 'Key dates',
+    sources: 'Sources',
+  },
+  hero: {
+    eyebrow: 'A plain-language guide for Australian voters',
+    title: 'Vote informed.',
+    lede: 'Learn how Australia’s political system works, what the main parties say they stand for, how to fill in your ballot correctly, and when the next elections are.',
+    nonPartisan:
+      'This site is non-partisan. It explains and compares, and never tells you who to vote for. Every claim links to its source.',
+    notAffiliated:
+      'This is an independent guide and is not affiliated with the Australian Electoral Commission (AEC) or any party.',
+    nextElection: (name, when) => `Next up: ${name}, ${when}.`,
+  },
+  sections: {
+    system: {
+      title: 'How the system works',
+      intro: 'The basics of who governs Australia, how parliament is chosen, and how your vote is counted.',
+    },
+    parties: {
+      title: 'The parties',
+      intro:
+        'An overview of the five parties most often in the news, in their own terms, plus independents and minor parties.',
+    },
+    'how-to-vote': {
+      title: 'How to vote',
+      intro: 'Make sure you are enrolled, choose how to vote, and practise filling in your ballot papers.',
+    },
+    dates: {
+      title: 'Key dates',
+      intro: 'Upcoming federal, state and territory elections, soonest first.',
+    },
+    sources: {
+      title: 'Sources and further reading',
+      intro: 'Every source cited on this site, grouped by who publishes it.',
+    },
+  },
+  parties: {
+    founded: (year) => `Founded ${year}`,
+    values: 'What the party says it stands for',
+    website: 'Website',
+    policies: 'Policies',
+    orderNote: 'Parties are listed alphabetically. The order says nothing about size, standing or merit.',
+    currentMembers:
+      'This site does not list party leaders or members, because they change. See the current list on the Parliament of Australia website.',
+    compareTitle: 'Compare stated positions',
+    compareIntro: 'See every party on one issue, or two parties across every issue.',
+    stancesFraming: 'As stated at the May 2025 federal election',
+    stancesNote:
+      'Each summary describes what the party said at the May 2025 federal election, in plain language. Parties can change their policies, so check the linked party page for its current position.',
+    modeLabel: 'Compare by',
+    modeByIssue: 'One issue, every party',
+    modeTwoParties: 'Two parties, every issue',
+    issuePicker: 'Issue',
+    partyPicker: (slot) => (slot === 1 ? 'First party' : 'Second party'),
+    source: 'Source',
+  },
+  voting: {
+    enrolTitle: 'Check your enrolment',
+    checkEnrolment: 'Check my enrolment',
+    enrol: 'Enrol or update details',
+    waysTitle: 'Ways to vote',
+    bringTitle: 'On the day',
+    practiceTitle: 'Practise your ballot',
+    practiceIntro:
+      'Type numbers into the boxes to see whether your vote would count under federal rules. Nothing you enter leaves this page.',
+    fictionalNote: 'All candidates and parties on these practice ballots are fictional.',
+    houseTab: 'House of Representatives',
+    senateTab: 'Senate',
+    houseBallotTitle: 'House of Representatives ballot paper',
+    houseInstruction: (boxes) => `Number every box from 1 to ${boxes} in the order of your choice.`,
+    senateBallotTitle: 'Senate ballot paper',
+    aboveTheLine: 'Above the line',
+    aboveInstruction: 'Number at least 6 of these boxes in the order of your choice, with 1 for your first choice.',
+    belowTheLine: 'Below the line',
+    belowInstruction:
+      'Or number at least 12 of these boxes in the order of your choice, with 1 for your first choice.',
+    group: (letter) => `Group ${letter}`,
+    preferenceFor: (name) => `Preference for ${name}`,
+    clear: 'Clear ballot',
+    fillExample: 'Fill in an example',
+    feedbackLabel: 'Would this vote count?',
+    status: {
+      'meets-instructions': 'Meets instructions',
+      'formal-by-savings': 'Still counts (savings rule)',
+      informal: 'Informal: would not count',
+    },
+    officialPractice: 'Try the AEC’s official practice ballots',
+  },
+  dates: {
+    today: 'today',
+    inDays: (n) => `in ${days(n)}`,
+    daysAgo: (n) => `${days(n)} ago`,
+    windowOpens: (date, n) => `earliest ${date}, ${days(n)} away`,
+    windowOpen: (latest) => `can be called any time, latest ${latest}`,
+    between: (earliest, latest) => `Between ${earliest} and ${latest}`,
+    heldOn: (date) => `Held ${date}`,
+    nextDue: (date) => `Next due ${date}`,
+    nextNotFixed: 'Next date not fixed',
+    upcoming: 'Upcoming',
+    past: 'Recently held',
+    processTitle: 'How a federal election runs',
+    processIntro:
+      'The federal election date is not fixed. Once it is called, these steps follow a timetable set by the Constitution and the Commonwealth Electoral Act.',
+    officialSite: 'Official site',
+  },
+  sourcesSection: {
+    groups: {
+      electoral: 'Australian Electoral Commission',
+      parliament: 'Parliament and civics',
+      state: 'State and territory electoral commissions',
+      party: 'Party websites',
+    },
+  },
+  footer: {
+    asOf: (date) => `Content checked as of ${date}.`,
+    checkAec:
+      'For official information about enrolling and voting, check the Australian Electoral Commission at aec.gov.au or your state or territory electoral commission.',
+    nonPartisan: 'Non-partisan and independent. Not affiliated with the AEC or any political party.',
+  },
+  sourceLink: (label) => `Source: ${label}`,
+  opensInNewTab: '(opens in a new tab)',
+};
