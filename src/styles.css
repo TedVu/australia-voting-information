@@ -147,11 +147,20 @@ main:focus {
 .meta,
 .note {
   color: var(--graphite-soft);
-  font-size: 0.925rem;
+  font-size: 0.875rem;
 }
 
 .note {
   margin: 1rem 0;
+}
+
+/* A number written in pencil, as on a real ballot paper. */
+.pencil {
+  display: inline-block;
+  font-family: var(--font-pencil);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pencil);
 }
 
 /* Skip link and header */
@@ -163,7 +172,6 @@ main:focus {
   padding: 0.6rem 1rem;
   background: var(--ink);
   color: var(--on-ink);
-  border-radius: var(--radius);
   font-weight: 700;
 }
 
@@ -189,18 +197,26 @@ main:focus {
 .site-header__brand {
   display: none;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.65rem;
   color: var(--graphite);
-  font-family: var(--font);
   font-weight: 700;
-  font-size: 1.1rem;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.site-header__brand svg {
-  color: var(--ink);
+.brand-mark {
+  display: grid;
+  place-items: center;
   flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--graphite);
+  background: var(--ballot);
+  font-family: var(--font-pencil);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--pencil);
 }
 
 @media (min-width: 60rem) {
@@ -254,35 +270,31 @@ main:focus {
 
 .site-nav a {
   display: block;
-  padding: 0.45rem 0.8rem;
-  border-radius: var(--radius);
+  padding: 0.45rem 0.7rem;
   color: var(--graphite);
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 500;
   white-space: nowrap;
 }
 
 .site-nav a:hover {
-  background: var(--ballot);
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .lang-switch {
   flex: none;
   display: flex;
-  padding: 2px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--paper);
+  align-items: center;
 }
 
 .lang-switch__option {
-  min-height: 2rem;
-  padding: 0.25rem 0.7rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.6rem;
   border: 0;
-  border-radius: var(--radius);
   background: none;
-  color: var(--graphite);
+  color: var(--graphite-soft);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
@@ -290,76 +302,143 @@ main:focus {
   cursor: pointer;
 }
 
-.lang-switch__option:hover {
-  background: var(--ballot);
+.lang-switch__option + .lang-switch__option {
+  border-left: 1px solid var(--rule);
+}
+
+.lang-switch__option:hover,
+.lang-switch__option[aria-pressed='true'] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
 .lang-switch__option[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--on-ink);
-}
-
-/* Hero */
-.hero {
-  padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(2rem, 5vw, 4rem);
-  border-bottom: 1px solid var(--rule);
-}
-
-.hero__eyebrow {
-  color: var(--ink);
   font-weight: 700;
-  font-size: 0.85rem;
+  text-decoration-thickness: 2px;
+}
+
+/* Hero: the text, and a House ballot paper whose boxes are numbered in pencil on load. */
+.hero {
+  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem);
+}
+
+.hero__grid {
+  display: grid;
+  row-gap: 1.25rem;
+  grid-template-areas: 'title' 'lede' 'ballot' 'next' 'notes';
 }
 
 .hero__title {
-  font-family: var(--font);
-  font-size: clamp(2.75rem, 1.5rem + 6vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.3em;
+  grid-area: title;
+  max-width: 16ch;
+  margin: 0;
 }
 
 .hero__lede {
-  max-width: 40rem;
-  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.3rem);
-  color: var(--graphite);
-}
-
-.hero__notes {
-  max-width: 40rem;
-  margin: 1.5rem 0;
-}
-
-.hero__note {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-}
-
-.hero__note svg {
-  flex: none;
-  margin-top: 0.2rem;
-  color: var(--ink);
-}
-
-.hero__note--muted {
-  color: var(--graphite-soft);
-  font-size: 0.95rem;
-  padding-left: calc(20px + 0.6rem);
+  grid-area: lede;
+  max-width: 34em;
+  margin: 0;
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.25rem);
 }
 
 .hero__next {
-  display: inline-block;
-  padding: 0.7rem 1.1rem;
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 700;
-  text-decoration: none;
+  grid-area: next;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 
-.hero__next:hover {
-  filter: brightness(1.1);
+.hero__notes {
+  grid-area: notes;
+  max-width: 34em;
+}
+
+.hero__notes .note {
+  margin: 0;
+}
+
+.hero-ballot {
+  grid-area: ballot;
+  max-width: 23rem;
+  margin: 0.75rem 0;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--ballot);
+  color: var(--graphite);
+}
+
+@media (min-width: 60rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr) 23rem;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: clamp(3rem, 7vw, 6rem);
+    grid-template-areas:
+      'title ballot'
+      'lede ballot'
+      'next ballot'
+      'notes ballot';
+  }
+
+  .hero-ballot {
+    margin: 0;
+  }
+}
+
+.hero-ballot__title {
+  margin: 0 0 0.25rem;
+  font-weight: 700;
+}
+
+.hero-ballot__instruction {
+  margin: 0 0 1rem;
+  font-size: 0.875rem;
+}
+
+.hero-ballot__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.hero-ballot__row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.hero-ballot__box {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 2px solid var(--graphite);
+  background: var(--paper);
+}
+
+.hero-ballot .pencil {
+  font-size: 1.75rem;
+  transform: rotate(-5deg) translateY(2px);
+}
+
+/* The one motion on the page: each number is written in order of preference, 1 first. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-ballot .pencil {
+    animation: pencil-write 420ms cubic-bezier(0.45, 0.05, 0.35, 1) both;
+    animation-delay: calc(400ms + (var(--order) - 1) * 380ms);
+  }
+}
+
+@keyframes pencil-write {
+  from {
+    clip-path: inset(-20% 100% 100% -20%);
+  }
+
+  to {
+    clip-path: inset(-20% -20% -20% -20%);
+  }
 }
 
 /* Sections and cards */

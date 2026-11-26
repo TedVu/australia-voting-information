@@ -57,12 +57,13 @@ export type UiStrings = {
   navLabel: string;
   nav: Record<SectionId, string>;
   hero: {
-    eyebrow: string;
     title: string;
     lede: string;
     nonPartisan: string;
     notAffiliated: string;
     nextElection: (name: string, when: string) => string;
+    /** Accessible description of the numbered ballot paper in the hero. */
+    ballotLabel: (boxes: number) => string;
   };
   sections: Record<SectionId, { title: string; intro: string }>;
   parties: {

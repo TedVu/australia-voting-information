@@ -15,7 +15,6 @@ export const ui: UiStrings = {
     sources: 'Sources',
   },
   hero: {
-    eyebrow: 'A plain-language guide for Australian voters',
     title: 'Vote informed.',
     lede: 'Learn how Australia’s political system works, what the main parties say they stand for, how to fill in your ballot correctly, and when the next elections are.',
     nonPartisan:
@@ -23,6 +22,7 @@ export const ui: UiStrings = {
     notAffiliated:
       'This is an independent guide and is not affiliated with the Australian Electoral Commission (AEC) or any party.',
     nextElection: (name, when) => `Next up: ${name}, ${when}.`,
+    ballotLabel: (boxes) => `A House of Representatives ballot paper with all ${boxes} boxes numbered in pencil, from 1 to ${boxes}.`,
   },
   sections: {
     system: {

@@ -217,7 +217,7 @@ try {
   check('Vietnamese Senate example meets instructions', /Đúng theo hướng dẫn/.test(viSenate), viSenate);
   await vi.locator('#how-to-vote .ballot-layout').screenshot({ path: `${OUT}/vi-ballot-senate.png`, style: shotStyle });
 
-  const fonts = await renderedFonts(vi, ['.site-header__brand span', '.hero__eyebrow', '.hero__title', '.hero__lede', '#system h2', '.topic h3', '.stance p', '.feedback__message']);
+  const fonts = await renderedFonts(vi, ['.site-header__name', '.hero__title', '.hero__lede', '#system h2', '.topic h3', '.stance p', '.feedback__message']);
   check('Vietnamese text renders in one font per element (no glyph fallback)', Object.values(fonts).every((f) => f.length === 1), fonts);
 
   const viWidths = await pageWidths(vi);

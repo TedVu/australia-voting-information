@@ -16,7 +16,6 @@ export const ui: UiStrings = {
     sources: 'Nguồn',
   },
   hero: {
-    eyebrow: 'Hướng dẫn dễ hiểu cho cử tri Úc',
     title: 'Hiểu rõ trước khi bỏ phiếu.',
     lede: 'Tìm hiểu cách hệ thống chính trị Úc vận hành, các đảng chính nói họ chủ trương gì, cách điền lá phiếu cho đúng, và khi nào có các cuộc bầu cử tiếp theo.',
     nonPartisan:
@@ -24,6 +23,7 @@ export const ui: UiStrings = {
     notAffiliated:
       'Đây là tài liệu hướng dẫn độc lập, không liên kết với Ủy ban Bầu cử Úc (Australian Electoral Commission, AEC) hay bất kỳ đảng nào.',
     nextElection: (name, when) => `Sắp tới: ${name}, ${when}.`,
+    ballotLabel: (boxes) => `Một lá phiếu Hạ viện (House of Representatives) với cả ${boxes} ô đã được đánh số bằng bút chì, từ 1 đến ${boxes}.`,
   },
   sections: {
     system: {
