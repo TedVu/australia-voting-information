@@ -50,6 +50,8 @@ export const ui: UiStrings = {
         'Tất cả các nguồn được trích dẫn trên trang này, xếp theo cơ quan phát hành. Phần lớn các trang này bằng tiếng Anh. Những trang có thông tin tiếng Việt được ghi rõ.',
     },
   },
+  majorityFigure: (majority, seats) =>
+    `Mỗi ô vuông là một ghế trong Hạ viện. ${majority} ô được tô đậm là số ghế ít nhất để chiếm đa số trong ${seats} ghế.`,
   parties: {
     founded: (year) => `Thành lập năm ${year}`,
     values: 'Những điều đảng cho biết mình theo đuổi',

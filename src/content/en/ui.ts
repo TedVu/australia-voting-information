@@ -47,6 +47,8 @@ export const ui: UiStrings = {
       intro: 'Every source cited on this site, grouped by who publishes it.',
     },
   },
+  majorityFigure: (majority, seats) =>
+    `Each square is one seat in the House of Representatives. The ${majority} filled squares are the fewest seats that make a majority of ${seats}.`,
   parties: {
     founded: (year) => `Founded ${year}`,
     values: 'What the party says it stands for',

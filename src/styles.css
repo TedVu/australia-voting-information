@@ -441,20 +441,97 @@ main:focus {
   }
 }
 
-/* Sections and cards */
+/* Sections */
 .section {
-  padding: clamp(2.5rem, 6vw, 5rem) 0;
-  border-bottom: 1px solid var(--rule);
+  padding: clamp(3rem, 7vw, 5.5rem) 0;
+  border-top: 1px solid var(--rule);
 }
 
 .section__header {
-  max-width: 44rem;
+  max-width: var(--measure);
   margin-bottom: 2rem;
 }
 
 .section__intro {
+  margin: 0;
   color: var(--graphite-soft);
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+}
+
+/* A rail entry: a heading column on the left, a reading column on the right. Stacks on narrow screens. */
+.rail {
+  display: grid;
+  gap: 0.75rem 3rem;
+  padding: 2rem 0 2.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 60rem) {
+  .rail {
+    grid-template-columns: 17rem minmax(0, var(--measure));
+  }
+}
+
+.rail__head h3 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.rail__body > :last-child {
+  margin-bottom: 0;
+}
+
+.facts {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1rem 0 0;
+}
+
+.facts dt {
+  font-size: 0.875rem;
+  color: var(--graphite-soft);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.seats {
+  margin: 1.5rem 0;
+}
+
+.seats svg {
+  display: block;
+  width: 100%;
+  max-width: 25rem;
+  height: auto;
+}
+
+.seats__seat {
+  fill: none;
+  stroke: var(--graphite-soft);
+}
+
+.seats__seat--majority {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+
+.seats figcaption {
+  max-width: 25rem;
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--graphite-soft);
+}
+
+.source-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  font-size: 0.875rem;
+  display: grid;
+  gap: 0.3rem;
 }
 
 .card {
@@ -469,7 +546,6 @@ main:focus {
   border-top: 4px solid var(--ink);
 }
 
-.topic-grid,
 .vote-grid,
 .party-grid {
   display: grid;
@@ -477,7 +553,6 @@ main:focus {
 }
 
 @media (min-width: 48rem) {
-  .topic-grid,
   .vote-grid,
   .party-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -490,39 +565,6 @@ main:focus {
   .vote-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-.facts {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 0.5rem;
-  margin: 0 0 1rem;
-}
-
-.facts__item {
-  background: var(--ballot);
-  border-radius: var(--radius);
-  padding: 0.6rem 0.75rem;
-}
-
-.facts dt {
-  font-size: 0.8rem;
-  color: var(--graphite-soft);
-}
-
-.facts dd {
-  margin: 0;
-  font-weight: 700;
-}
-
-.source-list {
-  list-style: none;
-  margin: 1rem 0 0;
-  padding: 0.75rem 0 0;
-  border-top: 1px dashed var(--rule);
-  font-size: 0.875rem;
-  display: grid;
-  gap: 0.25rem;
 }
 
 /* Parties */

@@ -66,6 +66,8 @@ export type UiStrings = {
     ballotLabel: (boxes: number) => string;
   };
   sections: Record<SectionId, { title: string; intro: string }>;
+  /** Caption for the figure of House seats with the smallest majority filled in. */
+  majorityFigure: (majority: number, seats: number) => string;
   parties: {
     founded: (year: number) => string;
     values: string;
