@@ -118,6 +118,7 @@ export const ui: UiStrings = {
     nextDue: (date) => `Lần tới: ${date}`,
     nextNotFixed: 'Chưa có ngày cố định cho lần tới',
     upcoming: 'Sắp diễn ra',
+    todayMarker: 'Hôm nay',
     past: 'Vừa diễn ra',
     processTitle: 'Một cuộc bầu cử liên bang diễn ra như thế nào',
     processIntro:

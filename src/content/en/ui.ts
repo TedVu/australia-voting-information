@@ -114,6 +114,7 @@ export const ui: UiStrings = {
     nextDue: (date) => `Next due ${date}`,
     nextNotFixed: 'Next date not fixed',
     upcoming: 'Upcoming',
+    todayMarker: 'Today',
     past: 'Recently held',
     processTitle: 'How a federal election runs',
     processIntro:

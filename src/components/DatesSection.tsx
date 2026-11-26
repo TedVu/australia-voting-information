@@ -1,27 +1,26 @@
 import { JURISDICTIONS, type JurisdictionData } from '../content/dates';
-import { headlineDate, relativeWhen } from '../dates/format';
+import { formatDate, headlineDate, relativeWhen } from '../dates/format';
 import { isUpcoming, orderByTiming, viewTiming } from '../dates/timing';
 import type { IsoDate } from '../content/dates';
 import { useContent } from '../useContent';
 import { SourceLink, SourceList } from './Links';
 import { Section } from './Section';
 
-function DateCard({ jurisdiction, today }: { jurisdiction: JurisdictionData; today: IsoDate }) {
+function TimelineItem({ jurisdiction, today }: { jurisdiction: JurisdictionData; today: IsoDate }) {
   const content = useContent();
   const text = content.jurisdictions[jurisdiction.id];
   const view = viewTiming(jurisdiction.timing, today);
-  const upcoming = isUpcoming(view);
   return (
-    <li className={`date-card ${upcoming ? 'date-card--upcoming' : 'date-card--past'}`}>
-      <div className="date-card__main">
-        <p className="date-card__place">{text.name}</p>
-        <h4 className="date-card__election">{text.election}</h4>
-        <p className="date-card__date">{headlineDate(content, view)}</p>
-        <p className="date-card__rule">{text.rule}</p>
-      </div>
-      <div className="date-card__side">
-        <p className="badge">{relativeWhen(content, view)}</p>
-        <p className="date-card__source">
+    <li className="timeline__item">
+      <p className="timeline__when">
+        <span className="timeline__date">{headlineDate(content, view)}</span>
+        <span className="timeline__relative">{relativeWhen(content, view)}</span>
+      </p>
+      <div>
+        <h4 className="timeline__election">{text.election}</h4>
+        <p className="timeline__place">{text.name}</p>
+        <p className="timeline__rule">{text.rule}</p>
+        <p className="cite">
           <SourceLink id={jurisdiction.source}>{content.sourceLabels[jurisdiction.source]}</SourceLink>
         </p>
       </div>
@@ -39,22 +38,26 @@ export function DatesSection({ today }: { today: IsoDate }) {
   return (
     <Section id="dates">
       <h3 className="group-title">{t.upcoming}</h3>
-      <ol className="date-list">
+      <p className="timeline__now">
+        <span className="timeline__now-date">{formatDate(content, today)}</span>
+        <strong>{t.todayMarker}</strong>
+      </p>
+      <ol className="timeline">
         {upcoming.map((j) => (
-          <DateCard key={j.id} jurisdiction={j} today={today} />
+          <TimelineItem key={j.id} jurisdiction={j} today={today} />
         ))}
       </ol>
       {past.length > 0 && (
         <>
           <h3 className="group-title">{t.past}</h3>
-          <ol className="date-list">
+          <ol className="timeline timeline--past">
             {past.map((j) => (
-              <DateCard key={j.id} jurisdiction={j} today={today} />
+              <TimelineItem key={j.id} jurisdiction={j} today={today} />
             ))}
           </ol>
         </>
       )}
-      <div className="card process">
+      <div className="process">
         <h3>{t.processTitle}</h3>
         <p>{t.processIntro}</p>
         <ol className="process-steps">

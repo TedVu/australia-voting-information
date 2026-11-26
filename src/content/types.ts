@@ -125,6 +125,8 @@ export type UiStrings = {
     nextDue: (date: string) => string;
     nextNotFixed: string;
     upcoming: string;
+    /** Marks today's date at the top of the election timeline. */
+    todayMarker: string;
     past: string;
     processTitle: string;
     processIntro: string;

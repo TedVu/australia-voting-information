@@ -92,9 +92,9 @@ try {
   const focusStyle = await desktop.evaluate(() => getComputedStyle(document.activeElement).outlineStyle);
   check('focused element has a visible outline', focusStyle !== 'none', focusStyle);
 
-  const dateOrder = await desktop.locator('.date-card__place').allInnerTexts();
+  const dateOrder = await desktop.locator('.timeline__place').allInnerTexts();
   check('key dates list upcoming before held', dateOrder.at(-1) === 'TASMANIA' || dateOrder.at(-1) === 'Tasmania', dateOrder);
-  const vicBadge = await desktop.locator('.date-card').first().locator('.badge').innerText();
+  const vicBadge = await desktop.locator('.timeline__relative').first().innerText();
   check('first date card shows a countdown', /in \d+ days?|today/.test(vicBadge), vicBadge);
 
   // Practice ballot: House.
@@ -202,7 +202,7 @@ try {
   );
   const viNext = await vi.locator('.hero__next').innerText();
   check('Vietnamese hero countdown reads naturally', /^Sắp tới: .+, (còn \d+ ngày nữa|hôm nay)\.$/.test(viNext), viNext);
-  const viDate = await vi.locator('.date-card__date').first().innerText();
+  const viDate = await vi.locator('.timeline__date').first().innerText();
   check('dates use vi formatting', /tháng \d+/.test(viDate), viDate);
   const footerLink = await vi.locator('.site-footer a').getAttribute('href');
   check('Vietnamese footer links to the AEC Vietnamese page', footerLink === 'https://www.aec.gov.au/about_aec/translated_information/vietnamese.htm', footerLink);
