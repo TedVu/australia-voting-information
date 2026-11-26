@@ -21,7 +21,11 @@ Browser checks (first run `npx playwright install chromium`):
 npm run build && npm run verify
 ```
 
-`verify` serves the build with `vite preview`, drives it in Chromium, and checks the practice ballot, date ordering, keyboard focus, horizontal scroll at 1280, 375 and 360px, and WCAG A/AA rules with axe-core in light and dark mode. It repeats the key checks in Vietnamese, checks the language switcher, `?lang=vi` and that the choice survives a reload, and confirms each heading and paragraph draws every Vietnamese glyph from one font. It saves screenshots and `results.json` to `verification/`, which git ignores. Vietnamese screenshots start with `vi-`.
+`verify` serves the build with `vite preview`, drives it in Chromium, and checks the practice ballot, date ordering, keyboard focus, horizontal scroll at 1280, 375 and 360px, and WCAG A/AA rules with axe-core in light and dark mode. It repeats the key checks in Vietnamese, checks the language switcher, `?lang=vi` and that the choice survives a reload, and confirms each heading and paragraph draws every Vietnamese glyph from one font. It also checks that the hero ballot's numbers animate, and that they do not under reduced motion. It saves screenshots and `results.json` to `verification/`, which git ignores. Vietnamese screenshots start with `vi-`.
+
+`npm run screenshots -- <dir>` saves a top-of-page and a full-page screenshot of the build for each language (English, Vietnamese), width (1280, 375) and colour scheme (light, dark) into `<dir>`, `verification/screens` by default. Run it on two builds to compare a design change.
+
+The page loads Be Vietnam Pro, and Kalam for digits only, from Google Fonts. Be Vietnam Pro draws every Vietnamese glyph, which the verify font check confirms. Without a network connection the browser falls back to system fonts.
 
 `npm run check-links` fetches every cited URL, translated pages included, and flags broken links and soft 404s, meaning pages that return 200 with a "not found" title. Some sites block automated requests. Those are reported as `BLOCKED` and need a check in a browser.
 

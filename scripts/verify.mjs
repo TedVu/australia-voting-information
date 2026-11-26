@@ -145,6 +145,16 @@ try {
   check('axe-core finds no WCAG A/AA violations (light)', axe.length === 0, axe);
   check('no console errors', consoleErrors.length === 0, consoleErrors);
 
+  // The hero ballot's numbers are written in once on load, and simply shown under reduced motion.
+  const pencilAnimation = (page) => page.evaluate(() => [...document.querySelectorAll('.hero-ballot .pencil')].map((el) => getComputedStyle(el).animationName));
+  const animated = await pencilAnimation(desktop);
+  check('hero ballot numbers animate by default', animated.length === 5 && animated.every((name) => name === 'pencil-write'), animated);
+  const still = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await still.goto(url, { waitUntil: 'networkidle' });
+  const stillNames = await pencilAnimation(still);
+  check('hero ballot numbers do not animate under reduced motion', stillNames.length === 5 && stillNames.every((name) => name === 'none'), stillNames);
+  await still.close();
+
   // Dark mode.
   const dark = await browser.newPage({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
   await dark.goto(url, { waitUntil: 'networkidle' });

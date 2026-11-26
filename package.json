@@ -10,6 +10,7 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "verify": "node scripts/verify.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "check-links": "node scripts/check-links.mjs"
   },
   "dependencies": {
