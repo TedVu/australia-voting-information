@@ -1,16 +1,28 @@
-/* Tokens. The palette comes from the House of Representatives ballot paper: green paper, dark green
-   print, a graphite pencil. Red is kept for "would not count" and appears only with text and an icon. */
+/* Tokens. Navy, teal, deep blue and burnt orange on white, the palette of Australian public-service
+   sites. The ballot papers keep their real colours (green House, white Senate) because they are content.
+   Orange marks actions only. Red is kept for "would not count" and appears only with text and an icon. */
 :root {
   color-scheme: light dark;
-  --paper: #fbfcfa;
+  --paper: #ffffff;
+  --panel: #f1f1ef;
   --ballot: #ddebd9;
   --senate: #ffffff;
-  --ink: #1d4d33;
-  --on-ink: #fbfcfa;
-  --graphite: #2e3135;
-  --graphite-soft: #53595d;
+  --graphite: #1f2326;
+  --graphite-soft: #4f565b;
   --pencil: #3a3d42;
-  --rule: #c9d3cb;
+  --rule: #d3d8dc;
+  /* The header and footer band. */
+  --band: #00446e;
+  --on-band: #ffffff;
+  --on-band-soft: #c9dbe8;
+  /* Headings, selected states and markers. */
+  --accent: #00446e;
+  --on-accent: #ffffff;
+  --teal: #3398bd;
+  --link: #104486;
+  --action: #b94000;
+  --on-action: #ffffff;
+  --focus: #104486;
   --informal: #a4262c;
 
   /* Be Vietnam Pro draws every Vietnamese diacritic, so one family serves both languages.
@@ -25,15 +37,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #18201c;
-    --ballot: #22302a;
-    --senate: #1e2722;
-    --ink: #a9d3b6;
-    --on-ink: #18201c;
-    --graphite: #e2e8e4;
-    --graphite-soft: #a7b3ac;
-    --pencil: #e2e8e4;
-    --rule: #3b4a42;
+    --paper: #0b1f2e;
+    --panel: #12304a;
+    --ballot: #20332a;
+    --senate: #1e2529;
+    --graphite: #e4ebf0;
+    --graphite-soft: #a9bccb;
+    --pencil: #e4ebf0;
+    --rule: #284a64;
+    --band: #12304a;
+    --on-band: #e4ebf0;
+    --on-band-soft: #a9bccb;
+    --accent: #9ccbee;
+    --on-accent: #0b1f2e;
+    --teal: #5ab8db;
+    --link: #8ec4f0;
+    --action: #f08a4b;
+    --on-action: #0b1f2e;
+    --focus: #8ec4f0;
     --informal: #f2a5a8;
   }
 }
@@ -79,6 +100,13 @@ h4 {
   text-wrap: balance;
 }
 
+/* Section and entry headings in navy. h4 stays in body text, so the ballot paper titles keep the paper's print. */
+h1,
+h2,
+h3 {
+  color: var(--accent);
+}
+
 h1 {
   font-size: clamp(2.4375rem, 1.9rem + 2.2vw, 3.0625rem);
   line-height: 1.15;
@@ -101,7 +129,7 @@ p {
 }
 
 a {
-  color: var(--ink);
+  color: var(--link);
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
@@ -111,7 +139,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -170,8 +198,8 @@ main:focus {
   top: -4rem;
   z-index: 20;
   padding: 0.6rem 1rem;
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--accent);
+  color: var(--on-accent);
   font-weight: 700;
 }
 
@@ -279,7 +307,7 @@ main:focus {
 }
 
 .site-nav a:hover {
-  color: var(--ink);
+  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -308,7 +336,7 @@ main:focus {
 
 .lang-switch__option:hover,
 .lang-switch__option[aria-pressed='true'] {
-  color: var(--ink);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.35em;
 }
@@ -514,8 +542,8 @@ main:focus {
 }
 
 .seats__seat--majority {
-  fill: var(--ink);
-  stroke: var(--ink);
+  fill: var(--accent);
+  stroke: var(--accent);
 }
 
 .seats figcaption {
@@ -623,8 +651,8 @@ main:focus {
 }
 
 .tabs__tab[aria-selected='true'] {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--accent);
+  border-bottom-color: var(--teal);
   font-weight: 700;
 }
 
@@ -665,13 +693,13 @@ main:focus {
 }
 
 .choice input:checked + span {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--on-ink);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 
 .choice input:focus-visible + span {
-  outline: 3px solid var(--ink);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -854,10 +882,10 @@ main:focus {
 .button {
   display: inline-block;
   padding: 0.6rem 1rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--action);
   border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--on-ink);
+  background: var(--action);
+  color: var(--on-action);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -868,9 +896,10 @@ main:focus {
   text-decoration: underline;
 }
 
+/* A paper fill keeps the orange text readable on the green House ballot. */
 .button--quiet {
-  background: transparent;
-  color: var(--ink);
+  background: var(--paper);
+  color: var(--action);
 }
 
 .ways {
@@ -1062,7 +1091,7 @@ main:focus {
 
 /* Whether the practice vote would count, in plain sentences. Red only for "would not count". */
 .feedback {
-  --status: var(--ink);
+  --status: var(--accent);
   color: var(--graphite);
 }
 
@@ -1121,7 +1150,7 @@ main:focus {
   gap: 0.25rem 2rem;
   margin: 0 0 0 5px;
   padding: 0 0 2rem 1.75rem;
-  border-left: 2px solid var(--ink);
+  border-left: 2px solid var(--teal);
 }
 
 @media (min-width: 48rem) {
@@ -1139,12 +1168,12 @@ main:focus {
   top: 0.45rem;
   width: 12px;
   height: 12px;
-  background: var(--ink);
+  background: var(--accent);
 }
 
 .timeline__now {
   padding-bottom: 1.75rem;
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .timeline__now::before {
@@ -1165,7 +1194,7 @@ main:focus {
 }
 
 .timeline__relative {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .timeline__election {
@@ -1215,7 +1244,7 @@ main:focus {
 }
 
 .process-steps li::marker {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 700;
 }
 
