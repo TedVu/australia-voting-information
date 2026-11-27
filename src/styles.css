@@ -198,8 +198,8 @@ main:focus {
   top: -4rem;
   z-index: 20;
   padding: 0.6rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--paper);
+  color: var(--link);
   font-weight: 700;
 }
 
@@ -211,8 +211,15 @@ main:focus {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--paper);
-  border-bottom: 1px solid var(--rule);
+  background: var(--band);
+  color: var(--on-band);
+}
+
+/* On the band, focus rings and links take the band's own text colour. */
+.site-header,
+.site-footer {
+  --focus: var(--on-band);
+  --link: var(--on-band);
 }
 
 .site-header__inner {
@@ -226,7 +233,7 @@ main:focus {
   display: none;
   align-items: center;
   gap: 0.65rem;
-  color: var(--graphite);
+  color: var(--on-band);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -299,7 +306,7 @@ main:focus {
 .site-nav a {
   display: block;
   padding: 0.45rem 0.7rem;
-  color: var(--graphite);
+  color: var(--on-band);
   text-decoration: none;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -307,7 +314,6 @@ main:focus {
 }
 
 .site-nav a:hover {
-  color: var(--accent);
   text-decoration: underline;
 }
 
@@ -322,7 +328,7 @@ main:focus {
   padding: 0.25rem 0.6rem;
   border: 0;
   background: none;
-  color: var(--graphite-soft);
+  color: var(--on-band-soft);
   font: inherit;
   font-size: 0.875rem;
   font-weight: 500;
@@ -331,12 +337,12 @@ main:focus {
 }
 
 .lang-switch__option + .lang-switch__option {
-  border-left: 1px solid var(--rule);
+  border-left: 1px solid var(--on-band-soft);
 }
 
 .lang-switch__option:hover,
 .lang-switch__option[aria-pressed='true'] {
-  color: var(--accent);
+  color: var(--on-band);
   text-decoration: underline;
   text-underline-offset: 0.35em;
 }
@@ -380,6 +386,9 @@ main:focus {
 .hero__notes {
   grid-area: notes;
   max-width: 34em;
+  padding: 1rem 1.25rem;
+  border-left: 4px solid var(--link);
+  background: var(--panel);
 }
 
 .hero__notes .note {
@@ -1092,6 +1101,9 @@ main:focus {
 /* Whether the practice vote would count, in plain sentences. Red only for "would not count". */
 .feedback {
   --status: var(--accent);
+  padding: 1rem 1.25rem 1.25rem;
+  border-left: 4px solid var(--status);
+  background: var(--panel);
   color: var(--graphite);
 }
 
@@ -1279,8 +1291,13 @@ main:focus {
 /* Footer */
 .site-footer {
   padding: 2.5rem 0 3rem;
-  border-top: 1px solid var(--rule);
+  background: var(--band);
+  color: var(--on-band);
   font-size: 0.9375rem;
+}
+
+.site-footer .meta {
+  color: var(--on-band-soft);
 }
 
 .site-footer p {
